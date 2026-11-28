@@ -252,16 +252,16 @@
     % The image moves between 10% and 90% of the page.
     % A single-chapter document places it at 50%.
 
-    \ifnum\dndTotalChapters>1
+    \ifnum\dndTotalChapters>0
         \pgfmathsetmacro{\dndHeaderProgress}{%
-            (\value{chapter}-1)/(\dndTotalChapters-1)%
+            \value{chapter}/(\dndTotalChapters+1)%
         }
     \else
         \pgfmathsetmacro{\dndHeaderProgress}{0.5}
     \fi
 
     \pgfmathsetlengthmacro{\dndHeaderOffset}{%
-        (0.1+0.8*\dndHeaderProgress)*\paperheight
+        \dndHeaderProgress*\paperheight
     }
 
     \AtPageUpperLeft{%
