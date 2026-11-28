@@ -197,8 +197,19 @@
 % Footer shipout registration
 % ==========================================
 
+% ==========================================
+% Main matter detection
+% ==========================================
+
+\newif\ifdnd@mainmatter
+\dnd@mainmatterfalse
+
+\AddToHook{cmd/mainmatter/before}{%
+    \global\dnd@mainmattertrue
+}
+
 \AddToShipoutPictureBG{%
-    \ifnum\value{page}>1
+    \ifdnd@mainmatter
 
         \ifodd\value{page}
             % Odd pages
