@@ -117,7 +117,7 @@
 }
 
 % Even pages: chapter title
-\newcommand{\dnd@chaptertitleleft}{%
+\newcommand{\dnd@footerchaptertitleleft}{%
     \AtPageLowerLeft{%
         \begin{tikzpicture}[remember picture, overlay]
             \node[
@@ -147,7 +147,7 @@
 }
 
 % Odd pages: chapter title
-\newcommand{\dnd@chaptertitleright}{%
+\newcommand{\dnd@footerchaptertitleright}{%
     \AtPageLowerLeft{%
         \begin{tikzpicture}[remember picture, overlay]
             \node[
@@ -197,8 +197,19 @@
 % Footer shipout registration
 % ==========================================
 
+% ==========================================
+% Main matter detection
+% ==========================================
+
+\newif\ifdnd@mainmatter
+\dnd@mainmatterfalse
+
+\AddToHook{cmd/mainmatter/before}{%
+    \global\dnd@mainmattertrue
+}
+
 \AddToShipoutPictureBG{%
-    \ifnum\value{page}>1
+    \ifdnd@mainmatter
 
         \ifodd\value{page}
             % Odd pages
@@ -206,7 +217,7 @@
             \dnd@pagenumberright
 
             \ifnum\value{chapter}>0
-                \dnd@chaptertitleright
+                \dnd@footerchaptertitleright
             \fi
 
         \else
@@ -215,7 +226,7 @@
             \dnd@pagenumberleft
 
             \ifnum\value{chapter}>0
-                \dnd@chaptertitleleft
+                \dnd@footerchaptertitleleft
             \fi
 
         \fi
@@ -252,16 +263,16 @@
     % The image moves between 10% and 90% of the page.
     % A single-chapter document places it at 50%.
 
-    \ifnum\dndTotalChapters>1
+    \ifnum\dndTotalChapters>0
         \pgfmathsetmacro{\dndHeaderProgress}{%
-            (\value{chapter}-1)/(\dndTotalChapters-1)%
+            \value{chapter}/(\dndTotalChapters+1)%
         }
     \else
         \pgfmathsetmacro{\dndHeaderProgress}{0.5}
     \fi
 
     \pgfmathsetlengthmacro{\dndHeaderOffset}{%
-        (0.1+0.8*\dndHeaderProgress)*\paperheight
+        \dndHeaderProgress*\paperheight
     }
 
     \AtPageUpperLeft{%
