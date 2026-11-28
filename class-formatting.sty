@@ -17,15 +17,6 @@ BoldItalicFont = *-Bold-Italic.otf
 % --- Section titles ---
 
 
-\titleformat{\section}
-{\bfseries\large\scshape}
-{}
-{0pt}
-{}
-
-
-\titleformat{\chapter}{\color{\maincolor}\fontsize{40}{50}\bfseries\FontLolth}{\thechapter.}{10pt}{}
-\titleformat*{\section}{\color{\maincolor}\Huge\bfseries\FontLolth}
 \titleformat*{\subsection}{\color{black}\LARGE\bfseries\FontLolth}
 
 
@@ -61,8 +52,6 @@ BoldItalicFont = *-Bold-Italic.otf
     \fi
 }
 
-\makeatother
-
 \newcommand{\dndChapterHeading}[1]{%
     \noindent
     \begin{tikzpicture}[remember picture, overlay]
@@ -96,5 +85,96 @@ BoldItalicFont = *-Bold-Italic.otf
 {}
 {0pt}
 {\dndChapterHeading}
+
+
+% ==========================================
+% Section title frame
+% ==========================================
+
+
+% ==========================================
+% Section title frame
+% ==========================================
+
+\newcommand{\dndSectionFrameImage}{%
+    \ifx\dnd@currentcolor\dnd@phbblue
+        \if@firstcolumn
+            img/sectionframephbblue_long.png%
+        \else
+            img/sectionframephbblue_short.png%
+        \fi
+    \else\ifx\dnd@currentcolor\dnd@dmgred
+        \if@firstcolumn
+            img/sectionframedmgred_long.png%
+        \else
+            img/sectionframedmgred_short.png%
+        \fi
+    \else\ifx\dnd@currentcolor\dnd@mmgreen
+        \if@firstcolumn
+            img/sectionframemmgreen_long.png%
+        \else
+            img/sectionframemmgreen_short.png%
+        \fi
+    \else
+        img/sectionframephbblue_long.png%
+    \fi\fi\fi
+}
+
+\newcommand{\dndSectionHeading}[1]{%
+    \leavevmode
+    \tikz[remember picture,baseline=(sectiontitle.base)]{%
+        % Invisible title node establishes the correct position
+        \node[
+            anchor=base west,
+            inner sep=0pt,
+            text opacity=0
+        ] (sectiontitle) {%
+            {\Huge\bfseries\FontLolth #1}%
+        };
+
+        % Background behind the title
+        \begin{scope}[overlay]
+            \if@firstcolumn
+                \node[
+                    anchor=west,
+                    inner sep=0pt
+                ] at ([xshift=-2.5cm]sectiontitle.west) {%
+                    \includegraphics[
+                        height=1.5cm
+                    ]{\dndSectionFrameImage}%
+                };
+            \else
+                \node[
+                    anchor=west,
+                    inner sep=0pt
+                ] at (sectiontitle.west) {%
+                    \includegraphics[
+                        height=1.5cm
+                    ]{\dndSectionFrameImage}%
+                };
+            \fi
+        \end{scope}
+
+        % Visible title on top
+        \node[
+            anchor=base west,
+            inner sep=0pt,
+            text=white,
+            font=\Huge\bfseries\FontLolth
+        ] at (sectiontitle.base west) {#1};
+    }%
+}
+
+% IMPORTANT: this connects the macro to \section
+\titleformat{\section}[block]
+{\normalfont}
+{}
+{0pt}
+{\dndSectionHeading}
+
+\titlespacing*{\section}
+{0pt}
+{3.5ex plus 1ex minus .2ex}
+{2.3ex plus .2ex}
 
 \makeatother
