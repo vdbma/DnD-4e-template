@@ -126,7 +126,8 @@ Note how the items of the list bellow are aligned with the horizontal start of t
 
 The \texttt{dndtable} is one column wide, the \texttt{wide-dndtable} is two-colum wide
 
-\begin{dndtable}{l c c X}
+\begin{table}
+	\begin{dndtable}{l c c X}
 	%\rowcolor{tableblue}
 	\color{white}\textbf{Total XP} &
 	\color{white}\textbf{Level} &
@@ -143,6 +144,8 @@ The \texttt{dndtable} is one column wide, the \texttt{wide-dndtable} is two-colu
 	119,000 & 19 & -- & Daily powers\\
 	143,000 & 20 & +1 & Paragon path feature \\
 \end{dndtable}
+\end{table}
+
 
 \begin{table*}
 \begin{wide-dndtable}{X c c c c c c}
@@ -328,5 +331,9 @@ The \texttt{monster} box is breakable. It comes with several icons wrapped into 
 
 The default theme color is \color{phbblue}\texttt{phbblue}\color{black}, change it with \texttt{\textbackslash dndsetcolortheme\{<color>\}}.
 
+
+\chapter{Header \& Footer}
+
+They may need the pdf to be compiled twice.
 
 \end{document}
