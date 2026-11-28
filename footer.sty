@@ -117,7 +117,7 @@
 }
 
 % Even pages: chapter title
-\newcommand{\dnd@chaptertitleleft}{%
+\newcommand{\dnd@footerchaptertitleleft}{%
     \AtPageLowerLeft{%
         \begin{tikzpicture}[remember picture, overlay]
             \node[
@@ -147,7 +147,7 @@
 }
 
 % Odd pages: chapter title
-\newcommand{\dnd@chaptertitleright}{%
+\newcommand{\dnd@footerchaptertitleright}{%
     \AtPageLowerLeft{%
         \begin{tikzpicture}[remember picture, overlay]
             \node[
@@ -206,7 +206,7 @@
             \dnd@pagenumberright
 
             \ifnum\value{chapter}>0
-                \dnd@chaptertitleright
+                \dnd@footerchaptertitleright
             \fi
 
         \else
@@ -215,7 +215,7 @@
             \dnd@pagenumberleft
 
             \ifnum\value{chapter}>0
-                \dnd@chaptertitleleft
+                \dnd@footerchaptertitleleft
             \fi
 
         \fi

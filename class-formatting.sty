@@ -27,3 +27,74 @@ BoldItalicFont = *-Bold-Italic.otf
 \titleformat{\chapter}{\color{\maincolor}\fontsize{40}{50}\bfseries\FontLolth}{\thechapter.}{10pt}{}
 \titleformat*{\section}{\color{\maincolor}\Huge\bfseries\FontLolth}
 \titleformat*{\subsection}{\color{black}\LARGE\bfseries\FontLolth}
+
+
+% ==========================================
+% Chapter title frame
+% ==========================================
+
+\makeatletter
+
+\edef\dnd@currentcolor{\maincolor}
+
+\def\dnd@phbblue{phbblue}
+\def\dnd@dmgred{dmgred}
+\def\dnd@mmgreen{mmgreen}
+
+\makeatletter
+
+\edef\dnd@currentcolor{\maincolor}
+
+\newcommand{\dndChapterFrameImage}{%
+    \ifx\dnd@currentcolor\dnd@phbblue
+        img/chapterframephbblue.png%
+    \else
+        \ifx\dnd@currentcolor\dnd@dmgred
+            img/chapterframedmgred.png%
+        \else
+            \ifx\dnd@currentcolor\dnd@mmgreen
+                img/chapterframemmgreen.png%
+            \else
+                img/chapterframephbblue.png%
+            \fi
+        \fi
+    \fi
+}
+
+\makeatother
+
+\newcommand{\dndChapterHeading}[1]{%
+    \noindent
+    \begin{tikzpicture}[remember picture, overlay]
+
+        % Frame positioned relative to the physical page
+        \node[
+            anchor=north west,
+            inner sep=0pt
+        ] (chapterframe) at ([xshift=0cm,yshift=-2cm]current page.north west) {%
+            \includegraphics[
+                width=0.8\paperwidth
+            ]{\dndChapterFrameImage}%
+        };
+
+        % Title positioned relative to the frame
+        \node[
+            anchor=north west,
+            align=left,
+            text=white,
+            font=\fontsize{44}{52}\selectfont\bfseries\FontVecna
+        ] at ([xshift=3.6cm,yshift=-1cm]chapterframe.north west) {%
+            #1%
+        };
+
+    \end{tikzpicture}%
+    \par
+}
+
+\titleformat{\chapter}[display]
+{\normalfont}
+{}
+{0pt}
+{\dndChapterHeading}
+
+\makeatother
