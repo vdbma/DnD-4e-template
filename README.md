@@ -36,6 +36,23 @@ See `example_import.tex` file for an example.
 
 **Note** The environements are made for a two-columns document. You may use it in a one-columns document, but they will then be of the width of the entire page.
 
+### Within a standalone
+
+Maybe you just want to export a pdf or png of a monster or a power, you can do it with the standalone class:
+
+```tex
+%\documentclass[preview]{standalone} % use this to produce a cropped pdf
+\documentclass[convert={density=300,outext=.png}]{standalone}  % use this to produce a cropped png
+\usepackage{dnd4e}
+
+\begin{document}
+...
+```
+
+see the example in the repo `standalone.tex`.
+
+Note: for png you need the `-shell-escape` option and also you may encounter [this problem, but there is a solution](https://stackoverflow.com/questions/52998331/imagemagick-security-policy-pdf-blocking-conversion).
+
 ## Compatibility
 
 The compatilibity of this as a package has been tested with XeLaTeX and LuaLaTeX with versions 0.8 and [2dc5f9d](https://github.com/rpgtex/DND-5e-LaTeX-Template/commit/2dc5f9db702f21b2e904dcb9c6f0dbd15b8108f3) of the [D&D 5e LaTeX Template](https://github.com/rpgtex/DND-5e-LaTeX-Template) class.
