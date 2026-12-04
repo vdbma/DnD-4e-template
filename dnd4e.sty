@@ -12,6 +12,7 @@
 \RequirePackage{colortbl}
 \RequirePackage{tcolorbox}
 \RequirePackage{pifont}
+\RequirePackage{array}
 
 % The fonts and encoding need to be saved and
 % then restored, otherwise loading fontspec
@@ -128,6 +129,7 @@ Path = \dndTemplateRoot/fonts/icons/, % path to the folder containing your OTF f
 UprightFont = *.ttf,
 ]{icons}
 
+
 \newcommand{\melee}{{\FontIcons m \xspace}}
 \newcommand{\meleeBase}{{\FontIcons M \xspace}}
 \newcommand{\ranged}{{\FontIcons r \xspace}}
@@ -142,6 +144,9 @@ UprightFont = *.ttf,
 \newcommand{\dfour}{{\FontIcons 4 \xspace}}
 \newcommand{\dfive}{{\FontIcons 5 \xspace}}
 \newcommand{\dsix}{{\FontIcons 6 \xspace}}
+\newcommand{\rtri}{{\FontIcons . \xspace}}
+\newcommand{\ltri}{{\FontIcons , \xspace}}
+
 
 \newcommand{\diam}{\ding{70}\xspace}
 
@@ -268,6 +273,36 @@ UprightFont = *.ttf,
 	},
 	#1
 }
+
+\newtcolorbox{poison}[2][]{
+	enhanced,
+	breakable,
+	width=\columnwidth,
+	colback=white,
+	colframe=dmgred,
+	boxrule=0mm,
+	arc=0pt,
+	left=0pt,
+	right=0pt,
+	top=0pt,
+	boxsep=4pt,
+	bottom=0pt,
+	fonttitle=\FontMentorSans,
+	fontupper=\FontMentorSans,
+	coltitle=white,
+	title={#2},
+	boxed title style={
+		colback=white,
+		colframe=white,
+		sharp corners,
+		left=4pt,
+		right=4pt,
+		top=2pt,
+		bottom=2pt
+	},
+	#1
+}
+
 
 
 \newenvironment{flavor}
@@ -431,6 +466,237 @@ UprightFont = *.ttf,
 		]}
 	{\end{tcolorbox}}
 
+
+% ======================================================
+% ================ HAZARD ENVIRONMENTS =================
+% ======================================================
+
+
+\newcommand{\hazardheader}[4]{
+	\begin{tabularx}{\textwidth}{@{}Xr@{}}
+	\FontMentorSansBlack\normalsize{#1} & \FontMentorSansBlack #2\\
+	\FontMentorSans#3 & \FontMentorSans #4
+	\end{tabularx}
+}
+
+\newtcolorbox{hazard}[2][]{
+	enhanced,
+	breakable,
+	width=\columnwidth,
+	colback=white,
+	colframe=dmgred,
+	boxrule=0mm,
+	arc=0pt,
+	left=0pt,
+	right=0pt,
+	top=0pt,
+	boxsep=4pt,
+	bottom=0pt,
+	fonttitle=\FontMentorSans,
+	fontupper=\FontMentorSans,
+	coltitle=white,
+	title={#2},
+	boxed title style={
+		colback=white,
+		colframe=white,
+		sharp corners,
+		left=4pt,
+		right=4pt,
+		top=4pt,
+		bottom=4pt
+	},
+	#1
+}
+
+\newcommand{\HazardLine}[2]{%
+	\textbf{#1} #2\par
+}
+
+\newtcolorbox{hazardsection}[2][]{
+    enhanced,
+    breakable,
+    width=\columnwidth,
+    colback=white,
+    colframe=mmdark,
+    boxrule=0mm,
+    arc=0pt,
+    left=0pt,
+    right=0pt,
+    top=0pt,
+    boxsep=4pt,
+    bottom=0pt,
+    before skip=0pt,
+    fonttitle=\FontMentorSans,
+    fontupper=\FontMentorSans,
+    coltitle=black,
+    title={\begin{beigeline}\textbf{#2}\end{beigeline}},
+    leftright skip=-4pt,
+    boxed title style={
+        colframe=white,
+        boxrule=0pt,
+        sharp corners,
+        left=4pt,
+        right=4pt,
+        top=4pt,
+        bottom=4pt
+    },
+    #1
+}
+
+
+% ======================================================
+% =================== DISEASES  ========================
+% ======================================================
+
+\newtcolorbox{disease}[2][]{
+	enhanced,
+	breakable,
+	width=\textwidth,
+	colback=white,
+	colframe=dmgred,
+	boxrule=0mm,
+	arc=0pt,
+	left=0pt,
+	right=0pt,
+	top=0pt,
+	boxsep=4pt,
+	bottom=0pt,
+	fonttitle=\FontMentorSans,
+	fontupper=\FontMentorSans,
+	coltitle=white,
+	title={#2},
+	boxed title style={
+		colback=white,
+		colframe=white,
+		sharp corners,
+		left=4pt,
+		right=4pt,
+		top=4pt,
+		bottom=4pt
+	},
+	#1
+}
+
+\newcommand{\diseaseheader}[2]{
+	\begin{tabularx}{\textwidth}{@{}XX@{}}
+	\FontMentorSansBlack\normalsize{#1} & \FontMentorSans #2\\
+	\end{tabularx}
+}
+\newcommand{\diseasesubheadertabular}[2]{
+	\begin{tabularx}{\textwidth}{@{}XX@{}}
+	\FontMentor \textit{#1} & \FontMentorSans #2
+	\end{tabularx}
+}
+
+
+
+\newcommand{\diseasesubheader}[2]{%
+    \begin{tcolorbox}[
+        enhanced,
+        breakable,
+        width=\textwidth,
+        colback=white,
+        colframe=dmgred,
+        boxrule=-4pt,
+        arc=0pt,
+        left=0pt,
+        right=0pt,
+        top=0pt,
+        boxsep=4pt,
+        bottom=0pt,
+        fontupper=\FontMentorSans,
+        interior style={left color=powerbeige, right color=white}
+    ]%
+        \diseasesubheadertabular{#1}{#2}
+    \end{tcolorbox}%
+}
+
+% adding the column seperator is a bit more complex
+\ExplSyntaxOn
+
+% Dedicated variables
+\tl_new:N  \l_diseasetable_colspec_tl
+\tl_new:N  \l_diseasetable_columns_tl
+\int_new:N \l_diseasetable_col_int
+\int_new:N \l_diseasetable_col_count_int
+
+% Start tabularx with the generated column specification
+\cs_new_protected:Npn \diseasetable_start:n #1
+{
+    \begin{tabularx}{\textwidth}{#1}
+}
+
+\NewDocumentEnvironment{diseasetable}{O{} m +b}
+{
+    \group_begin:
+
+    % Read and clean the column specification
+    \tl_set:Nn \l_diseasetable_columns_tl {#2}
+    \tl_remove_all:Nn \l_diseasetable_columns_tl { ~ }
+
+    % Remove padding at the left edge
+    \tl_set:Nn \l_diseasetable_colspec_tl {@{}}
+
+    \int_zero:N \l_diseasetable_col_int
+    \int_set:Nn \l_diseasetable_col_count_int
+        { \tl_count:N \l_diseasetable_columns_tl }
+
+    % Build the column specification
+    \tl_map_inline:Nn \l_diseasetable_columns_tl
+    {
+        \int_incr:N \l_diseasetable_col_int
+
+        % Append the current column
+        \tl_put_right:Nn \l_diseasetable_colspec_tl
+            {>{\setlength{\parindent}{0pt}}##1}
+
+        % Append one separator after each non-final column
+        \int_compare:nNnT
+            {\l_diseasetable_col_int}
+            <
+            {\l_diseasetable_col_count_int}
+        {
+            \int_compare:nNnTF
+                {\l_diseasetable_col_int} = {1}
+            {
+                % After first column
+                \tl_put_right:Nn \l_diseasetable_colspec_tl
+                    {!{\textcolor{dmgred}{\ltri}}}
+            }
+            {
+                \int_compare:nNnTF
+                    {\l_diseasetable_col_int}
+                    =
+                    {\l_diseasetable_col_count_int - 1}
+                {
+                    % Before last column
+                    \tl_put_right:Nn \l_diseasetable_colspec_tl
+                        {!{\textcolor{dmgred}{\rtri}}}
+                }
+                {
+                    % Between middle columns
+                    \tl_put_right:Nn \l_diseasetable_colspec_tl
+                        {!{\textcolor{dmgred}{\ltri\rtri}}}
+                }
+            }
+        }
+    }
+
+    \FontMentorSans
+
+    % Start the table
+    \exp_args:NV \diseasetable_start:n
+        \l_diseasetable_colspec_tl
+
+    #3
+
+    \end{tabularx}
+
+    \group_end:
+}
+{}
+
+\ExplSyntaxOff
 
 % ======================================================
 % ===================== BOXES  =========================
