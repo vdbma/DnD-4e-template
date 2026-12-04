@@ -105,6 +105,18 @@ Examples of \texttt{a-power}, \texttt{e-power}, \texttt{d-power} and
 \end{magic-item}
 
 
+
+\begin{poison}{\boxtitle{Dangerous toxin}{Level 5 Poison}}
+	\begin{flavor}
+		This doesn't even taste good, what's the point ? Ooooh to kill people, that's the point...
+	\end{flavor}
+	\PowerLine{Poison}{200 gp}
+	\PowerLine{Attacke:}{+5 vs. Fortitude; ongoing 5 poison damage (save ends both).}
+
+	\textit{Aftereffect:} The target is slowed (save ends).
+\end{poison}
+
+
 \section{Section right}
 
 \subsection{List formatting}
@@ -311,6 +323,48 @@ The \texttt{monster} box is breakable. It comes with several icons wrapped into 
 		\end{tabular}
 	\end{darkline}
 \end{monster}
+
+\subsection{Hazard box}
+
+Similar to the monster box
+
+\begin{hazard}{\hazardheader{False-Floor Pit}{Level 1 Warder}{Trap}{XP 100}}
+	\begin{flavor}
+		A covered pit is hidden near the center of the room. Timber covered with flagstones is rigged to fall when a creature walks on it, dropping the creature into a 10-foot-deep pit.
+	\end{flavor}
+
+	\HazardLine{Trap:}{A 2-by-2 section of the floor hides a 10-foot-deep pit.}
+
+	\begin{hazardsection}{Perception}
+		\begin{itemize}[label=\color{dmgred}\diam\color{black}]
+			\item DC 20: The character notices the false stonework.
+		\end{itemize}
+	\end{hazardsection}
+
+	\begin{hazardsection}{Trigger}
+		Some fancy text to explain the intricate trigger of this very complex trap.
+	\end{hazardsection}
+\end{hazard}
+
+\subsection{Disease box}
+
+\begin{figure*}
+	\begin{disease}{\diseaseheader{Mummy Rot}% title
+		{Level 5 Disease}%level
+		}
+		\diseasesubheader{I think it's like daddy issues on steroids, but I might be wrong. Someone mentionend dead pharaos, but I not sure why.} % flavor
+		{\PowerLine{Attack:} {+12 vs. Will}
+		\PowerLine{Endurance}{improve DC 20, maintain DC 15, worsen DC 14 or lower}
+		}% What it does
+		text
+		\begin{diseasetable}{XXXX}
+			The target is cured &
+			\textbf{Initial Effect:} This sucks a little bit &
+			It's getting worse &
+			\textbf{Final Effect:} U ded.
+		\end{diseasetable}
+	\end{disease}
+\end{figure*}
 
 
 \chapter{Colors}
